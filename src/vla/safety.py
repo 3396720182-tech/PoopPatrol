@@ -6,7 +6,9 @@
      J7 夹到 [J7_OPEN, J7_CLOSE]。
 2. step            执行循环每拍: 各关节按 vmax 限速、amax 限加速度向目标靠近 (接近目标时按可停住的速度减速),
                    并夹在关节窗口内; 单拍变化另封顶 MAX_STEP_DEG, 不触发 Robot._set 的 3° 跳变保护。
+   step_velocity   速度型策略 (rl 运动策略) 每拍: 期望速度封顶 vmax、限加速度 amax, 积分并夹窗口。
    brake           没有目标或喊停时, 按 amax 减速到 0 (不急刹)。
+本模块也是 rl 运动策略的安全层 (rl.controller 直接复用), 两条策略路线共用同一套限位与工作空间规则。
 3. GripperGuard    夹爪接触后不再加力: 力矩持续超阈值 -> 指令封顶在 接触角 + extra_deg (同 grasp_servo.grip)。
 """
 import math
@@ -104,6 +106,18 @@ class ActionGuard:
             if v * err > 0 and abs(v) * dt > abs(err):   # 离散化收尾: 最后一拍不越过目标
                 v = err / dt
             new[n] = self._advance(n, cur, v, dt)
+        return new
+
+    def step_velocity(self, vel, current, dt):
+        """速度型策略 (rl 运动策略) 每拍: 期望速度按 vmax 封顶、按 amax 限加速度, 积分一拍并夹窗口。
+        vel 中没有的关节按 0 速度处理 (减速停住)。返回新的指令 dict。"""
+        new = {}
+        for n, cur in current.items():
+            vm = self.vmax.get(n, 30.0)
+            v_des = max(-vm, min(vm, vel.get(n, 0.0)))
+            v0 = self.v.get(n, 0.0)
+            dv = self.amax.get(n, 150.0) * dt
+            new[n] = self._advance(n, cur, v0 + max(-dv, min(dv, v_des - v0)), dt)
         return new
 
     def brake(self, current, dt):
