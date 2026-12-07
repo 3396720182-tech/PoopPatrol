@@ -1,0 +1,104 @@
+{
+  "status": "paired_reference_pose_provisional_angle_convention",
+  "encoder_readings": [
+    {
+      "timestamp": "2026-12-06T22:27:17+08:00",
+      "joints": {
+        "J1": {
+          "encoder_deg": -3.27,
+          "state_code": 0,
+          "mos_c": 28,
+          "coil_c": 27
+        },
+        "J2": {
+          "encoder_deg": 371.6,
+          "state_code": 0,
+          "mos_c": 29,
+          "coil_c": 26
+        },
+        "J3": {
+          "encoder_deg": 68.69,
+          "state_code": 0,
+          "mos_c": 28,
+          "coil_c": 26
+        },
+        "J7": {
+          "encoder_deg": -8.05,
+          "state_code": 0,
+          "mos_c": 30,
+          "coil_c": 28
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-06T22:27:18+08:00",
+      "joints": {
+        "J1": {
+          "encoder_deg": -3.27,
+          "state_code": 0,
+          "mos_c": 28,
+          "coil_c": 27
+        },
+        "J2": {
+          "encoder_deg": 371.6,
+          "state_code": 0,
+          "mos_c": 29,
+          "coil_c": 26
+        },
+        "J3": {
+          "encoder_deg": 68.69,
+          "state_code": 0,
+          "mos_c": 28,
+          "coil_c": 26
+        },
+        "J7": {
+          "encoder_deg": -8.05,
+          "state_code": 0,
+          "mos_c": 30,
+          "coil_c": 28
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-06T22:27:19+08:00",
+      "joints": {
+        "J1": {
+          "encoder_deg": -3.27,
+          "state_code": 0,
+          "mos_c": 28,
+          "coil_c": 27
+        },
+        "J2": {
+          "encoder_deg": 371.6,
+          "state_code": 0,
+          "mos_c": 29,
+          "coil_c": 26
+        },
+        "J3": {
+          "encoder_deg": 68.69,
+          "state_code": 0,
+          "mos_c": 28,
+          "coil_c": 26
+        },
+        "J7": {
+          "encoder_deg": -8.05,
+          "state_code": 0,
+          "mos_c": 30,
+          "coil_c": 28
+        }
+      }
+    }
+  ],
+  "upper_link_absolute_deg": -3,
+  "forearm_absolute_deg": 95,
+  "relative_elbow_deg": 98,
+  "driver_md5": "2dda450fd3107072fed7d58cbd32efbe",
+  "enable_motion_zero_commands_sent": false,
+  "notes": [
+    "User corrected labels: upper link outward/down 3 deg; forearm nearly vertical, measured 95 deg to table, gripper above J3.",
+    "95 deg is provisional directed angle using outward horizontal as zero; measuring instrument convention/lean across vertical not independently checked.",
+    "Three encoder readings identical at displayed precision.",
+    "No motor enable, motion, or encoder zero modification."
+  ],
+  "user_confirmed_same_pose": true
+}

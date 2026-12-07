@@ -1,0 +1,8 @@
+Local SHA256: ae0c63422605141a42fc3f0eea28b3b96b4b82d5d5fc98a632151fa03f447e88
+ae0c63422605141a42fc3f0eea28b3b96b4b82d5d5fc98a632151fa03f447e88  /home/sunrise/touch3/touch3_keys_codex.py
+J1 ID1 PMAX=12.50 VMAX=10.0 TMAX=28.0 角度=-0.32° 状态码=0x0 MOS=28C 线圈=26C
+J2 ID2 PMAX=12.50 VMAX=10.0 TMAX=28.0 角度=269.11° 状态码=0x0 MOS=28C 线圈=26C
+J3 ID3 PMAX=12.50 VMAX=10.0 TMAX=28.0 角度=1.80° 状态码=0x0 MOS=28C 线圈=26C
+J7 ID7 PMAX=12.50 VMAX=30.0 TMAX=10.0 角度=-8.03° 状态码=0x0 MOS=30C 线圈=28C
+
+New script deployed separately. No enable/hold test performed.

@@ -1,0 +1,37 @@
+{
+  "checked_at": "2026-12-06T16:48:53.797416+00:00",
+  "registers": {
+    "1": {
+      "TIMEOUT_9": 0,
+      "CTRL_MODE_10": 1,
+      "hw_ver_13": 1445998643,
+      "sw_ver_14": 925970741
+    },
+    "2": {
+      "TIMEOUT_9": 0,
+      "CTRL_MODE_10": 1,
+      "hw_ver_13": 1445998643,
+      "sw_ver_14": 925970741
+    },
+    "3": {
+      "TIMEOUT_9": 0,
+      "CTRL_MODE_10": 1,
+      "hw_ver_13": 1445998643,
+      "sw_ver_14": 925970741
+    },
+    "7": {
+      "TIMEOUT_9": 0,
+      "CTRL_MODE_10": 1,
+      "hw_ver_13": 1445998643,
+      "sw_ver_14": 925970485
+    }
+  },
+  "result": "blocked_pending_firmware_timeout_semantics_and_validation",
+  "enable_commands_sent": false,
+  "register_writes_sent": false,
+  "notes": [
+    "Register 9 read as uint32 through existing read-only protocol.",
+    "Zero-value behavior has not been established for installed firmware.",
+    "Do not treat completed software tests as validation of hardware loss-of-communication behavior."
+  ]
+}

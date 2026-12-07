@@ -1,0 +1,27 @@
+{
+  "status": "provisional_not_for_motor_commands",
+  "J3": {
+    "encoder_change_deg": 67.15,
+    "nominal_geometric_relative_change_deg": -71,
+    "provisional_sign": -1,
+    "unit_ratio_mismatch_deg": 3.85,
+    "offset_candidate_pose1_deg": 170.54,
+    "offset_candidate_pose2_deg": 166.69,
+    "note": "Candidate model elbow_angle = -encoder + offset assumes unit angular ratio. Do not finalize offset or infer gear ratio from two rough measurements; verify geometry and angle convention."
+  },
+  "J2": {
+    "status": "negative_direction_supported_offset_and_ratio_unverified",
+    "provisional_sign": -1,
+    "encoder_change_pose1_to_pose3_deg": -102.28333333333336,
+    "possible_geometry_change_deg": [
+      90,
+      96
+    ],
+    "unit_ratio_discrepancy_magnitude_deg": [
+      12.28333333333336,
+      6.28333333333336
+    ],
+    "note": "User upper 87 deg above J2: directed 87 or 93 depending lean. Need inspect actual measurement baseline and direction before choosing angle, ratio or offset."
+  },
+  "next_step": "Obtain a side photo with J2/J3/gripper and reference horizontal visible; verify measurement baselines and near-vertical lean. Keep calibration provisional."
+}

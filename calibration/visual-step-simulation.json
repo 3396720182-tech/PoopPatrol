@@ -1,0 +1,271 @@
+{
+  "source": "synthetic_linear_image_model",
+  "executed_on_hardware": false,
+  "simulated_only": true,
+  "steps": [
+    {
+      "step": 1,
+      "error_px": 40.311288741492746,
+      "delta_deg": [
+        -0.16014472289391504,
+        -0.24608481222855472,
+        -0.06161114282066296
+      ],
+      "outcome": {
+        "status": "awaiting_new_images",
+        "q_deg": [
+          -0.16014472289391504,
+          269.75391518777144,
+          -0.06161114282066296
+        ],
+        "executed_on_hardware": false,
+        "simulated": true,
+        "consumed_frames": [
+          "synthetic-global-0",
+          "synthetic-wrist-0"
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "error_px": 37.041062547422165,
+      "delta_deg": [
+        -0.1601516461633151,
+        -0.24609470668660047,
+        -0.061553599180035175
+      ],
+      "outcome": {
+        "status": "awaiting_new_images",
+        "q_deg": [
+          -0.32029636905723013,
+          269.5078204810848,
+          -0.12316474200069813
+        ],
+        "executed_on_hardware": false,
+        "simulated": true,
+        "consumed_frames": [
+          "synthetic-global-1",
+          "synthetic-wrist-1"
+        ]
+      }
+    },
+    {
+      "step": 3,
+      "error_px": 33.77199662809993,
+      "delta_deg": [
+        -0.16015923373286142,
+        -0.24610554653479172,
+        -0.06149048556414329
+      ],
+      "outcome": {
+        "status": "awaiting_new_images",
+        "q_deg": [
+          -0.4804556027900916,
+          269.26171493455,
+          -0.18465522756484143
+        ],
+        "executed_on_hardware": false,
+        "simulated": true,
+        "consumed_frames": [
+          "synthetic-global-2",
+          "synthetic-wrist-2"
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "error_px": 30.5044097456773,
+      "delta_deg": [
+        -0.16016762755917258,
+        -0.24611753335879186,
+        -0.06142060611431771
+      ],
+      "outcome": {
+        "status": "awaiting_new_images",
+        "q_deg": [
+          -0.6406232303492642,
+          269.0155974011912,
+          -0.24607583367915914
+        ],
+        "executed_on_hardware": false,
+        "simulated": true,
+        "consumed_frames": [
+          "synthetic-global-3",
+          "synthetic-wrist-3"
+        ]
+      }
+    },
+    {
+      "step": 5,
+      "error_px": 27.238767218492246,
+      "delta_deg": [
+        -0.16017702067240244,
+        -0.24613094116388554,
+        -0.06134233326417133
+      ],
+      "outcome": {
+        "status": "awaiting_new_images",
+        "q_deg": [
+          -0.8008002510216666,
+          268.76946646002733,
+          -0.30741816694333046
+        ],
+        "executed_on_hardware": false,
+        "simulated": true,
+        "consumed_frames": [
+          "synthetic-global-4",
+          "synthetic-wrist-4"
+        ]
+      }
+    },
+    {
+      "step": 6,
+      "error_px": 23.975778836835307,
+      "delta_deg": [
+        -0.16018768505496167,
+        -0.24614615586053643,
+        -0.061253371432215126
+      ],
+      "outcome": {
+        "status": "awaiting_new_images",
+        "q_deg": [
+          -0.9609879360766282,
+          268.5233203041668,
+          -0.36867153837554556
+        ],
+        "executed_on_hardware": false,
+        "simulated": true,
+        "consumed_frames": [
+          "synthetic-global-5",
+          "synthetic-wrist-5"
+        ]
+      }
+    },
+    {
+      "step": 7,
+      "error_px": 20.71658813735963,
+      "delta_deg": [
+        -0.16020002157022062,
+        -0.24616374595072452,
+        -0.061150333346663
+      ],
+      "outcome": {
+        "status": "awaiting_new_images",
+        "q_deg": [
+          -1.1211879576468489,
+          268.27715655821606,
+          -0.42982187172220854
+        ],
+        "executed_on_hardware": false,
+        "simulated": true,
+        "consumed_frames": [
+          "synthetic-global-6",
+          "synthetic-wrist-6"
+        ]
+      }
+    },
+    {
+      "step": 8,
+      "error_px": 17.463170944154093,
+      "delta_deg": [
+        -0.16021465682100763,
+        -0.24618459959156752,
+        -0.06102791708444841
+      ],
+      "outcome": {
+        "status": "awaiting_new_images",
+        "q_deg": [
+          -1.2814026144678565,
+          268.0309719586245,
+          -0.490849788806657
+        ],
+        "executed_on_hardware": false,
+        "simulated": true,
+        "consumed_frames": [
+          "synthetic-global-7",
+          "synthetic-wrist-7"
+        ]
+      }
+    },
+    {
+      "step": 9,
+      "error_px": 14.219273685969629,
+      "delta_deg": [
+        -0.1602326521829014,
+        -0.24621022024153916,
+        -0.060877127256845104
+      ],
+      "outcome": {
+        "status": "awaiting_new_images",
+        "q_deg": [
+          -1.441635266650758,
+          267.78476173838294,
+          -0.5517269160635021
+        ],
+        "executed_on_hardware": false,
+        "simulated": true,
+        "consumed_frames": [
+          "synthetic-global-8",
+          "synthetic-wrist-8"
+        ]
+      }
+    },
+    {
+      "step": 10,
+      "error_px": 10.992986995959468,
+      "delta_deg": [
+        -0.16025602811250358,
+        -0.24624346776469586,
+        -0.060680804516928075
+      ],
+      "outcome": {
+        "status": "awaiting_new_images",
+        "q_deg": [
+          -1.6018912947632615,
+          267.5385182706182,
+          -0.6124077205804301
+        ],
+        "executed_on_hardware": false,
+        "simulated": true,
+        "consumed_frames": [
+          "synthetic-global-9",
+          "synthetic-wrist-9"
+        ]
+      }
+    },
+    {
+      "step": 11,
+      "error_px": 7.805568964515315,
+      "delta_deg": [
+        -0.1602894219038449,
+        -0.24629089992922792,
+        -0.06039945229703862
+      ],
+      "outcome": {
+        "status": "awaiting_new_images",
+        "q_deg": [
+          -1.7621807166671064,
+          267.292227370689,
+          -0.6728071728774687
+        ],
+        "executed_on_hardware": false,
+        "simulated": true,
+        "consumed_frames": [
+          "synthetic-global-10",
+          "synthetic-wrist-10"
+        ]
+      }
+    },
+    {
+      "status": "aligned_requires_depth_and_grasp_check",
+      "error_px": 4.734778895206955
+    }
+  ],
+  "final_features_px": [
+    2.378192833328935,
+    2.9222737068897686,
+    -0.25243316210890043,
+    2.856383012603267
+  ],
+  "max_simulated_speed_deg_s": 0.4998782566403174
+}

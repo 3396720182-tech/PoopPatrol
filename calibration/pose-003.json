@@ -1,0 +1,119 @@
+{
+  "status": "paired_measurements_direction_sign_supported_geometry_unresolved",
+  "encoder_readings": [
+    {
+      "timestamp": "2026-12-06T22:47:17+08:00",
+      "joints": {
+        "J1": {
+          "encoder_deg": -0.32,
+          "state_code": 0,
+          "mos_c": 28,
+          "coil_c": 27
+        },
+        "J2": {
+          "encoder_deg": 269.16,
+          "state_code": 0,
+          "mos_c": 29,
+          "coil_c": 26
+        },
+        "J3": {
+          "encoder_deg": 1.8,
+          "state_code": 0,
+          "mos_c": 28,
+          "coil_c": 26
+        },
+        "J7": {
+          "encoder_deg": -8.03,
+          "state_code": 0,
+          "mos_c": 30,
+          "coil_c": 28
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-06T22:47:18+08:00",
+      "joints": {
+        "J1": {
+          "encoder_deg": -0.32,
+          "state_code": 0,
+          "mos_c": 28,
+          "coil_c": 27
+        },
+        "J2": {
+          "encoder_deg": 269.18,
+          "state_code": 0,
+          "mos_c": 29,
+          "coil_c": 26
+        },
+        "J3": {
+          "encoder_deg": 1.8,
+          "state_code": 0,
+          "mos_c": 28,
+          "coil_c": 26
+        },
+        "J7": {
+          "encoder_deg": -8.03,
+          "state_code": 0,
+          "mos_c": 30,
+          "coil_c": 28
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-06T22:47:19+08:00",
+      "joints": {
+        "J1": {
+          "encoder_deg": -0.32,
+          "state_code": 0,
+          "mos_c": 28,
+          "coil_c": 27
+        },
+        "J2": {
+          "encoder_deg": 269.16,
+          "state_code": 0,
+          "mos_c": 29,
+          "coil_c": 26
+        },
+        "J3": {
+          "encoder_deg": 1.8,
+          "state_code": 0,
+          "mos_c": 28,
+          "coil_c": 26
+        },
+        "J7": {
+          "encoder_deg": -8.03,
+          "state_code": 0,
+          "mos_c": 30,
+          "coil_c": 28
+        }
+      }
+    }
+  ],
+  "upper_link_absolute_deg": null,
+  "forearm_absolute_deg": null,
+  "relative_elbow_deg": null,
+  "enable_motion_zero_commands_sent": false,
+  "user_measurements": {
+    "upper_link_angle_to_horizontal_deg": 87,
+    "forearm_angle_to_horizontal_deg": 76,
+    "J3_relative_to_J2": "above",
+    "gripper_relative_to_J3": "below",
+    "same_pose_as_readings": true
+  },
+  "directed_angle_candidates_deg": {
+    "upper": [
+      87,
+      93
+    ],
+    "forearm": [
+      256,
+      284
+    ]
+  },
+  "notes": [
+    "Above/below plus unsigned angle to horizontal does not establish outward/inward lean near vertical. Directed angles left unset.",
+    "Assuming outward upper link 87 deg, J2 measured geometry change from pose 1 is +90 deg but encoder change is approximately -102.28 deg. Difference 12.28 deg under unit ratio.",
+    "J2 negative direction is supported by large upward movement with decreasing encoder; exact ratio and offset remain unverified.",
+    "Do not finalize calibration or issue motion targets using these measurements."
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "recorded_at": "2026-12-07T01:50+08:00",
+  "source": "encoder readings via touch3_keys_wp2.py --info; grasp pose hand-placed by user (arm rested on table, gripper open around yellow PLA object)",
+  "units": "encoder degrees",
+  "rest_folded": {
+    "J1": 0.3,
+    "J2": 274.86,
+    "J3": -0.08,
+    "J7": -69.47,
+    "note": "upper arm up, forearm hanging; J3 on fold hard stop; near gravity balance"
+  },
+  "grasp_on_table": {
+    "J1": 11.66,
+    "J2": 232.85,
+    "J3": 38.0,
+    "J7": -69.47
+  },
+  "pre_grasp_lifted": {
+    "J1": 11.66,
+    "J2": 244.85,
+    "J3": 38.0,
+    "note": "grasp + J2+12 (lift verified, est. ~5 cm, not visually measured)"
+  },
+  "J7": {
+    "open_stop": -69.5,
+    "object_contact": -62.8,
+    "free_travel_seen_to": -59.3,
+    "historic_readings": [
+      -8.03,
+      -15.86
+    ],
+    "close_direction": "+",
+    "grip_cmd_used": -10.0,
+    "grip_tau_seen_nm": 3.97,
+    "coil_rise_c": "27->39 in ~10 s",
+    "recommended_grip_cmd": -45.0
+  },
+  "direction_facts": {
+    "J2_lower_toward_table": "decreasing (from rest)",
+    "J2_lift_from_grasp": "+ (verified)",
+    "J3_unfold": "+ (hard stop near 0)"
+  },
+  "run_log": "board /tmp/wp_grasp1_log.json; sequence /tmp/wp_grasp1.json; completed 5/5 segments, no fault",
+  "urdf_mapping": {
+    "source": "legacy/startouch_sdk/src/config/FastTouchV2.SLDASM.urdf (== user ~/Downloads/FastTouchV2.SLDASM.urdf) + robot_kinematics.yaml motor_signs [1,-1,-1]",
+    "rule": "q1=+enc1, q2=-enc2 mod 360 into [-21,201]deg, q3=-enc3 (rad in URDF); module src/kinematics.py",
+    "evidence": [
+      "J3 hard stop at enc ~-0.1..-0.65 == URDF joint3 upper limit 0",
+      "rest: upper arm 85.1deg up, forearm down (matches observation)",
+      "pose3: upper 89.2 vs user 87; pose1/2 upper -11.5 vs user -3 (phone error ~8deg, J2 encoder span 102 deg vs phone 90)",
+      "grasp pose tip z=18..27 mm above base origin (resting on table)"
+    ],
+    "unknown": [
+      "TOOL_ALPHA tip direction 0..13.2deg vs link3 x (pose1 favors 0, pose2/3 favor 13)",
+      "exact tool length (310 user)",
+      "base_link origin vs table height",
+      "URDF J2 24 mm forward of J1 axis vs user said 0",
+      "user J2-J3 273 mm vs CAD 265 mm (CAD preferred, joints/upper arm unchanged)"
+    ]
+  }
+}

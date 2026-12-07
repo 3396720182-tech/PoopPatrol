@@ -1,0 +1,20 @@
+[Unit]
+Description=Touch R1 鼠标按键触发抓取 (右键开始 / 左键喊停)
+After=network.target
+
+[Service]
+Type=simple
+User=sunrise
+SupplementaryGroups=input video
+WorkingDirectory=/home/sunrise/touch3/servo
+# 开机后 can1 默认 DOWN: 等它出现 (最多 20 s) 再拉起; 已 UP 则跳过。失败不阻止监听启动 (抓取启动检查会拒绝)
+ExecStartPre=-+/bin/sh -c 'for i in $(seq 20); do ip link show can1 >/dev/null 2>&1 && break; sleep 1; done; ip link show can1 | grep -q "[<,]UP[,>]" || ip link set can1 up type can bitrate 1000000'
+ExecStart=/usr/bin/python3 -u /home/sunrise/touch3/servo/mouse_trigger.py
+Restart=on-failure
+RestartSec=3
+# 只给监听进程发停止信号: 它会先让正在跑的一轮喊停并收回零位; 直接杀抓取进程会失能, 臂会掉
+KillMode=process
+TimeoutStopSec=60
+
+[Install]
+WantedBy=multi-user.target

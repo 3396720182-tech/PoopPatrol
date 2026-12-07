@@ -1,0 +1,112 @@
+{
+  "status": "paired_reference_pose_direction_unverified",
+  "source": "user measurements and direction clarification in current task",
+  "angle_convention": "In arm plane, horizontal outward is 0 deg; upward is positive. Directed link vectors J2->J3 and J3->grasp end.",
+  "upper_link_absolute_deg": -3,
+  "forearm_absolute_deg": 166,
+  "forearm_absolute_derivation": "180 - 14: forearm points inward and upward",
+  "relative_elbow_deg": 169,
+  "relative_elbow_derivation": "166 - (-3); geometric convention only, not encoder reading or zero offset",
+  "encoder_readings": [
+    {
+      "timestamp": "2026-12-06T22:21:47+08:00",
+      "joints": {
+        "J1": {
+          "encoder_deg": -4.73,
+          "state_code": 0,
+          "mos_c": 28,
+          "coil_c": 27
+        },
+        "J2": {
+          "encoder_deg": 371.45,
+          "state_code": 0,
+          "mos_c": 29,
+          "coil_c": 26
+        },
+        "J3": {
+          "encoder_deg": 1.54,
+          "state_code": 0,
+          "mos_c": 28,
+          "coil_c": 26
+        },
+        "J7": {
+          "encoder_deg": -15.86,
+          "state_code": 0,
+          "mos_c": 30,
+          "coil_c": 28
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-06T22:21:49+08:00",
+      "joints": {
+        "J1": {
+          "encoder_deg": -4.73,
+          "state_code": 0,
+          "mos_c": 28,
+          "coil_c": 27
+        },
+        "J2": {
+          "encoder_deg": 371.45,
+          "state_code": 0,
+          "mos_c": 29,
+          "coil_c": 26
+        },
+        "J3": {
+          "encoder_deg": 1.54,
+          "state_code": 0,
+          "mos_c": 28,
+          "coil_c": 26
+        },
+        "J7": {
+          "encoder_deg": -15.88,
+          "state_code": 0,
+          "mos_c": 30,
+          "coil_c": 28
+        }
+      }
+    },
+    {
+      "timestamp": "2026-12-06T22:21:50+08:00",
+      "joints": {
+        "J1": {
+          "encoder_deg": -4.73,
+          "state_code": 0,
+          "mos_c": 28,
+          "coil_c": 27
+        },
+        "J2": {
+          "encoder_deg": 371.45,
+          "state_code": 0,
+          "mos_c": 29,
+          "coil_c": 26
+        },
+        "J3": {
+          "encoder_deg": 1.54,
+          "state_code": 0,
+          "mos_c": 28,
+          "coil_c": 26
+        },
+        "J7": {
+          "encoder_deg": -15.86,
+          "state_code": 0,
+          "mos_c": 30,
+          "coil_c": 28
+        }
+      }
+    }
+  ],
+  "notes": [
+    "User reports forearm rests above upper arm, folded inward.",
+    "Angles are user approximate measurements, not verified by sensors.",
+    "No motor enable, motion, or encoder-zero change performed."
+  ],
+  "acquisition_attempt": {
+    "result": "success_after_user_network_permission",
+    "driver_md5": "2dda450fd3107072fed7d58cbd32efbe",
+    "can": "can1 UP, 1000000 bitrate, tx/rx error counters 0",
+    "command": "python3 ~/touch3/touch3_keys.py --info (three times)",
+    "enable_motion_zero_commands_sent": false
+  },
+  "pairing_note": "用户在读数报告和姿态确认询问后回复“ok 继续吧”，按确认姿态未变化记录。大臂 -3°，小臂绝对方向166°，模型肘相对角169°；电机方向和零位偏移仍未最终确定。"
+}

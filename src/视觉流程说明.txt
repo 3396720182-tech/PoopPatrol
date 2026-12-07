@@ -1,0 +1,30 @@
+【2026-12-07 注】本文描述的是已弃用的双相机/离线建议路线（dual_camera.py、visual_servo.py、visual_step.py）。现用抓取为 grasp_servo.py：只用末端相机，板端实时 HSV + IBVS，无 VLM 在环；见 ../交接说明.txt 顶部。
+
+双相机视觉辅助抓取开发状态
+
+新增模块
+1. dual_camera.py：Mac 端按名称枚举 Ace Pro 2；SSH 端直接读取 RDK /dev/video0。并行获取两张 JPEG，记录本机采集区间、尺寸、设备来源与失败原因。非硬件同步。每次输出到独立目录，不使用旧帧替代失败取图。采集超时会结束本机子进程组，板端另有 timeout 限制。
+2. visual_servo.py：纯离线图像伺服建议模块，标准库实现。根据实际测得的三个关节微小变化拟合局部图像雅可比；由两路共四维像素误差生成 J1/J2/J3 增量建议，每关节不超过0.25°、总增量范数不超过0.3°。拒绝陈旧观察、视角变化、遮挡、非有限数和不可观测映射。没有导入电机驱动或连接 CAN。
+
+尚未实现/验证
+这不是完整自动抓取系统，也没有后台运行的独立 VLM/API 调用。当前 VLM 是本聊天对所取图像的人工式逐帧分析。像素特征需由视觉分析提供，实测关节—图像映射还没有采集，不能把测试中的合成数据用于真机。
+未接入关节执行器、未验证硬件断联保护，未验证图像/关节时间同步与实时闭环性能，未完成深度/接触判断或闭爪抓取成功检测。图像中心重合不等于可闭爪。
+模块的2秒观察时效是离线建议约束；聊天VLM分析延迟通常无法保证满足它。后续执行器需要在动作前再采集并确认状态，或使用本地实时跟踪。不得把过期建议直接发给电机。
+
+用法（在项目工作目录）
+python3 outputs/touch-r1-project/src/dual_camera.py --ssh-helper work/claude-source-archive/private-connection/bssh.sh --output work/vision-captures
+python3 outputs/touch-r1-project/src/visual_servo.py fit 实测样本.json 局部映射.json
+python3 outputs/touch-r1-project/src/visual_servo.py propose 局部映射.json 最新观察.json
+python3 -m unittest discover -s outputs/touch-r1-project/tests -v
+
+样本输入：time、layout、samples；每个sample包含q_deg（三维J1/J2/J3编码器度数）、features_px（四维像素误差）。参考样本后的关节差各不超过0.5°且须足以辨识三关节。
+特征顺序：全场夹爪抓取中心u-目标u、全场夹爪抓取中心v-目标v、末端目标u-期望u、末端目标v-期望v。末端期望像素尚未标定，不能直接假定为图像中心。
+观察输入：time、layout、q_deg、features_px、views_clear、frame_ids（两路不同帧引用）。views_clear 是调用者的判断，不是程序自动检测到的事实。
+
+下一步
+保存与核对真实特征和实测局部映射；物体被画面裁切时不拟造完整中心。不应自动通过运动采集映射，须先完成保持/停止行为验证。在完成这些前，只能输出建议，不能称为真机视觉闭环抓取已完成。
+
+单步模拟接口补充
+新增 visual_step.py 与 test_visual_step.py，当前合计32项测试通过。visual_servo 的建议现包含 start_q_deg，模拟接口检查起始姿态、时效、增量上限和帧是否已使用；每次模拟步骤后要求新帧，异常模拟反馈终止。该接口只接受 simulation 后端，没有 CAN/SSH 真机执行适配器。
+calibration/visual-step-simulation.json 是合成线性图像模型的闭环演示，共11次模拟位置调整后达到像素阈值，最后一条为对准后待深度/抓取检查；总日志12条。它不使用真实相机像素、没有模拟真实电机动力学，不是实际机械臂抓取或安全验证结果。最大模拟速度约0.49988°/s，仅适用于该合成演示。
+完整真机VLM闭环与黄色物体实际抓取仍未完成。
