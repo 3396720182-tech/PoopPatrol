@@ -17,6 +17,11 @@ from . import env as env_mod, spec
 from .policy import BaselinePolicy, NumpyMLPPolicy
 
 
+def _has(mod):
+    import importlib.util
+    return importlib.util.find_spec(mod) is not None
+
+
 def make_gym_env(seed, randomize=True):
     import gymnasium as gym
 
@@ -52,7 +57,7 @@ def sb3_to_npz_weights(model):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--steps", type=int, default=3_000_000)
-    ap.add_argument("--envs", type=int, default=16)
+    ap.add_argument("--envs", type=int, default=16, help="并行仿真环境数 (>1 时用多进程)")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--no-randomize", action="store_true", help="关闭域随机化 (只用于对照实验)")
     ap.add_argument("--eval-episodes", type=int, default=200)
@@ -60,13 +65,14 @@ def main(argv=None):
     a = ap.parse_args(argv)
 
     from stable_baselines3 import PPO
-    from stable_baselines3.common.vec_env import SubprocVecEnv
+    from stable_baselines3.common.vec_env import DummyVecEnv, SubprocVecEnv
 
     os.makedirs(a.out, exist_ok=True)
-    venv = SubprocVecEnv([lambda i=i: make_gym_env(a.seed + 1000 * i, not a.no_randomize) for i in range(a.envs)])
+    fns = [lambda i=i: make_gym_env(a.seed + 1000 * i, not a.no_randomize) for i in range(a.envs)]
+    venv = SubprocVecEnv(fns) if a.envs > 1 else DummyVecEnv(fns)   # 1 个环境时不开子进程, 便于调试
     model = PPO("MlpPolicy", venv, n_steps=1024, batch_size=4096, gamma=0.99, gae_lambda=0.95, learning_rate=3e-4,
                 ent_coef=0.0, clip_range=0.2, policy_kwargs={"net_arch": [64, 64]}, seed=a.seed, verbose=1,
-                tensorboard_log=os.path.join(a.out, "tb"))
+                tensorboard_log=os.path.join(a.out, "tb") if _has("tensorboard") else None)
     model.learn(total_timesteps=a.steps)
     model.save(os.path.join(a.out, "ppo_model"))
 
